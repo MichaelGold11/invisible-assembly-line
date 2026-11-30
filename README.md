@@ -9,6 +9,9 @@ station. Nobody presses anything during a normal run. The stations sit where the
 Innovation Studio 2, "The Invisible Assembly Line." The repo started as a LEGO time study of one
 station; that tool is archived at `/runs` ([docs/lego-run-log.md](docs/lego-run-log.md)).
 
+Michael Goldberg built this platform (server, line page, review and pool pages, dashboard). The
+vision models were trained by teammates; see [app/models/README.md](app/models/README.md).
+
 ## Quick start
 
 You need **Git**, **Node.js 18 or newer** and **ffmpeg**. Check with `git --version`,
