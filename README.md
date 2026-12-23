@@ -1,16 +1,38 @@
-# Wire line platform
+# The Invisible Assembly Line
 
-Stations on a floor plan, one overhead camera each (USB cameras, phones or tablets), one laptop. The
-page counts every cycle and step by itself, reads each unit's QA result from the bulb and the bin,
-flags mistakes as they happen, and records every camera's video so the team can train one model per
-station. Nobody presses anything during a normal run. The stations sit where they stand on the floor
-(the Class test layout is the L of our tables); add, move or remove them, as many as you need.
+Overhead cameras that watch a manual wire assembly line, time every step, and flag mistakes as they
+happen. Nobody on the line has to press a button.
 
-Innovation Studio 2, "The Invisible Assembly Line." The repo started as a LEGO time study of one
-station; that tool is archived at `/runs` ([docs/lego-run-log.md](docs/lego-run-log.md)).
+![Two stations side by side: the camera view, the current step and its time](docs/line.png)
 
-Michael Goldberg built this platform (server, line page, review and pool pages, dashboard). The
-vision models were trained by teammates; see [app/models/README.md](app/models/README.md).
+**The problem.** On a manual line, the work at each station leaves almost no data: no step times, and
+no record of where a mistake started. This was a case brought by Molex to Innovation Studio 2, an MBA
+course at Wichita State University (2026).
+
+**What it does**
+
+- One camera over each station: a USB camera, a phone or a tablet, all on one laptop.
+- A small vision model in the browser recognizes the wires and connectors. Plain rules turn that into
+  steps, times and mistakes, such as steps done out of order.
+- Each unit gets a number that follows it from station to station.
+- An insights page shows time per station, the slowest station, and each flag for a person to confirm
+  or dismiss.
+- Built to look at stations, not to score people. Operators are anonymous codes, and the video stays
+  on the laptop unless someone chooses to share it.
+
+![Insights: every unit's time at each station, with mistakes marked](docs/insights.png)
+
+**Who built what.** Michael Goldberg built this platform (server, line page, review and pool pages,
+dashboard). The vision models were trained by teammates; see [app/models/README.md](app/models/README.md).
+
+**Status.** A working class prototype, tested on a small line we built ourselves. It is not a Molex
+production system. The screenshots are the real app replaying a run recorded in November 2026.
+
+**Built with** Node.js, plain JavaScript, YOLO models running in the browser (ONNX Runtime Web),
+MediaPipe hand tracking and ffmpeg.
+
+The repo started as a LEGO time study of one station; that tool is archived at `/runs`
+([docs/lego-run-log.md](docs/lego-run-log.md)). The rest of this page is for running it.
 
 ## Quick start
 
@@ -26,8 +48,8 @@ You need **Git**, **Node.js 18 or newer** and **ffmpeg**. Check with `git --vers
 Then:
 
 ```bash
-git clone https://github.com/MichaelGold11/lego-station-run-log.git
-cd lego-station-run-log
+git clone https://github.com/MichaelGold11/invisible-assembly-line.git
+cd invisible-assembly-line
 npm run setup -- --station s2
 npm run go
 ```
@@ -64,7 +86,7 @@ the screen looks the way it does: [docs/lean-plan.md](docs/lean-plan.md) and
 
 **Or let your agent do it.** Paste this into Claude Code or Codex:
 
-> Clone https://github.com/MichaelGold11/lego-station-run-log, install anything its README
+> Clone https://github.com/MichaelGold11/invisible-assembly-line, install anything its README
 > says I'm missing, start the app with `npm start`, and give me the link.
 
 ## Pages
@@ -76,6 +98,7 @@ the screen looks the way it does: [docs/lean-plan.md](docs/lean-plan.md) and
 | http://localhost:4173/review | Check the frames a run captured (right, wrong, fix boxes), play clips, download the run, publish to the shared pool |
 | http://localhost:4173/collect | Film at home: a shot list, then upload one video; it becomes a session in Review |
 | http://localhost:4173/pool | The shared pool: counts per station, class and contributor, and the trainer's snapshot |
+| http://localhost:4173/insights | Time per station and unit for each recorded run, and the flags to confirm or dismiss |
 | http://localhost:4173/dashboard | Mockup on sample data: the operator and manager dashboard ([docs/dashboard-plan.md](docs/dashboard-plan.md)) |
 | http://localhost:4173/runs | Archived: the LEGO run log ([docs/lego-run-log.md](docs/lego-run-log.md)) |
 | http://localhost:4173/live | Archived: the LEGO single-station live prototype |
